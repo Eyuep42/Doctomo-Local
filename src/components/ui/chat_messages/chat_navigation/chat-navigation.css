@@ -1,0 +1,36 @@
+.navigation-button {
+    position: absolute;
+    bottom: 8.4em;
+    z-index: 100;
+    background-color: var(--bg-card);
+    color: white;
+    width: 2.5em;
+    height: 2.5em;
+    border-radius: 50%;
+    cursor: pointer;
+    /*box-shadow: 0 2px 6px rgba(0,0,0,0.2);*/
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-style:solid;
+    border-width:1px;
+    border-color:white;
+}
+
+@media (max-width: 1300px) {
+    .navigation-button {
+        bottom: 8.4em;
+    }
+}
+
+@media (max-width: 1030px) {
+    .navigation-button {
+        bottom: 7.5em;
+    }
+}
+
+@media (max-width: 768px) {
+    .navigation-button {
+    bottom: 6.7em;
+    }
+}

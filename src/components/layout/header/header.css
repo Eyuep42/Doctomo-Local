@@ -1,0 +1,42 @@
+.navbar-fixed-top {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: var(--bg-title);
+    font-family: AudiowideFont, sans-serif;
+    font-size: 20px;
+}
+
+.header-grid {
+    padding-top:env(safe-area-inset-top);
+    padding-left:0.7em;
+    padding-right:0.7em;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    min-height: 2.2em;
+}
+
+.logo-header {
+    display: flex;
+    justify-content: start;
+    gap: .8em;
+    align-items: center;
+}
+
+.title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.fontAccess {
+    display: flex;
+    justify-content: end;
+    gap: 0.4em;
+    align-items: center;
+}
+
+.doctomo-logo {
+    max-width: 28px;
+}
+

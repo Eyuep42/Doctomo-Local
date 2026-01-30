@@ -1,0 +1,10 @@
+.text-box {
+    text-align: center;
+    width: 100%;
+}
+
+@media (max-width: 850px) {
+    .text-box {
+        width: 100%;
+    }
+}

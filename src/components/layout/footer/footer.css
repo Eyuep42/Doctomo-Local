@@ -1,0 +1,52 @@
+.footer-fixed-bottom {
+    position: static;
+    background-color: var(--bg-title);
+    font-family: AudiowideFont, sans-serif;
+    font-size: 20px;
+}
+
+.footer-grid {
+    padding: 0 0.5em;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    min-height: 2.2em;
+}
+
+.spenden {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.spenden-link {
+    text-decoration: none;
+    color: #f2f2f2 !important;
+    font-family: AudiowideFont, sans-serif;
+    font-size: .9em;
+}
+
+.spenden-link:hover {
+    color: #f2f2f2 !important;
+    opacity: 0.8;
+}
+
+.copyright {
+    display: flex;
+    align-items: center;
+    gap: .5em;
+}
+.impressum {
+    display: flex;
+    justify-content: end;
+    align-items: center;
+}
+
+.impressum-link:hover {
+    color: #f2f2f2 !important;
+    opacity: 0.8;
+}
+
+div.impressum>a {
+    text-decoration: none;
+    color: var(--text-white)!important;
+}

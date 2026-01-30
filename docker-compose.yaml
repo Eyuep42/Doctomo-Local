@@ -1,0 +1,63 @@
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend/Dockerfile
+    depends_on:
+      - backend
+      - doctomo_db
+    ports:
+      - '80:80'
+    volumes:
+    - ./.htpasswd:/etc/nginx/.htpasswd:ro
+    - ./:/app
+    - /app/node_modules
+
+
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend/Dockerfile
+    depends_on:
+      doctomo_db:
+        condition: service_healthy
+    volumes:
+      - .:/app
+      - /app/node_modules
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+    command: npm run startDev
+
+  doctomo_db:
+    image: postgres:16.2-alpine3.19
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    healthcheck:
+      test: [ "CMD", "pg_isready", "-U", "postgres"]
+      interval: 2s
+      timeout: 2s
+      retries: 5
+      start_period: 0s
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - 5432:5432
+
+  flyway:
+    image: flyway/flyway:10.20.1
+    container_name: flywayy
+    depends_on:
+      doctomo_db:
+        condition: service_healthy
+    environment:
+      - FLYWAY_BASELINE_ON_MIGRATE=true
+      - FLYWAY_SCHEMAS=doctomo
+    volumes:
+      - ./DB/migrations:/flyway/sql
+    command: -url=jdbc:postgresql://doctomo_db:5432/${POSTGRES_DB} -user=${POSTGRES_USER} -password=${POSTGRES_PASSWORD} migrate
+
+volumes:
+  pgdata:

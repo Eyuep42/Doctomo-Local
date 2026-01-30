@@ -1,0 +1,1 @@
+ALTER TABLE doctomo.konversation ADD COLUMN zeitpunkt_letzte_nachricht timestamptz NULL;

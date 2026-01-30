@@ -1,0 +1,11 @@
+.btn-close {
+    background-color: transparent;
+    color: var(--text-white);
+    border-radius: 1.25em;
+    border:solid 1px var(--text-white);
+    padding: .5em 1em
+}
+
+.btn-close:hover {
+    opacity: .8;
+}

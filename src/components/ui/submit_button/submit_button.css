@@ -1,0 +1,12 @@
+.btn-submit {
+    background-color: var(--text-white);
+    color: var(--text-black);
+    border-radius: 1.25em;
+    border:none;
+    padding: .5em 1em;
+    font-family: robotoFont, sans-serif;
+}
+
+.btn-submit:hover {
+    opacity: .8;
+}

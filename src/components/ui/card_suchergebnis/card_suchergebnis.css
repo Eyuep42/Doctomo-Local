@@ -1,0 +1,72 @@
+.card {
+    background-color: #8BA88E;
+    color: var(--text-white);
+    border-radius: 1em;
+    width: 90%;
+    max-width: 90%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 1em;
+    margin: 1em auto;
+    box-sizing: border-box;
+    font-family: robotoFont, sans-serif;
+}
+
+.avatar {
+    background-color: var(--bg-title);
+    color: var(--text-white);
+    border-radius: 50%;
+    width: 3em;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.3rem;
+}
+
+.card-text-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+}
+
+.card-name-doctor {
+    font-weight: bold;
+    text-align: start;
+}
+
+.card-text-line {
+    text-align: start;
+}
+
+@media (min-width: 1200px) {
+    .card {
+        flex-direction: row;
+        align-items: center;
+        height: auto;
+    }
+
+    .avatar {
+        margin-bottom: 0;
+        margin-right: 1em;
+    }
+}
+
+@media (max-width: 1199px) {
+    .card {
+        flex-direction: row;
+        width: 100%;
+    }
+
+    .avatar {
+        margin-right: 1em;
+        margin-bottom: 0;
+    }
+
+    .card-text-content {
+        margin-left: 0;
+    }
+}

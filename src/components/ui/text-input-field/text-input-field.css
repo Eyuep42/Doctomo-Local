@@ -1,0 +1,150 @@
+.text-input-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: 1em;
+    padding: 1em;
+    width: 100%;
+    background-color: #fff;
+    box-sizing: border-box;
+    gap: 0.5em;
+    font-family: robotoFont, sans-serif;
+}
+
+.character-count {
+    font-size: 0.8em;
+    font-family: robotoFont, sans-serif;
+    color: #323E45;
+    opacity: 0.5;
+}
+
+.text-input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    font-family: robotoFont, sans-serif;
+    color: #323E45;
+    resize: none;
+    min-height: 1.5em;
+    max-height: 6em;
+    overflow-y: auto;
+    line-height: 1.4;
+    background: transparent;
+    box-sizing: border-box;
+}
+
+.text-input::placeholder {
+    color: #323E45;
+    opacity: 0.5;
+}
+
+.input-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.send-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #323E45;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.send-button:hover {
+    color: #4d654e;
+}
+
+.input-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: var(--text-white);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    border-radius: 1em;
+    box-sizing: border-box;
+}
+
+.overlay-content-row {
+    display: flex;
+    align-items: center;
+    background: var(--text-white);
+    border-radius: 1em;
+    padding: 1em 1em;
+    width: 100%;
+    max-width: 100%;
+}
+
+.overlay-icon-container {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-right: 1em;
+}
+
+.overlay-message-container {
+    flex: 1 1 auto;
+    color: var(--text-black);
+    font-size: 1em;
+    text-align: left;
+}
+
+.overlay-button-container{
+    flex: 0 0 auto;
+    padding-left: 1em;
+}
+
+.button-restart {
+    align-self: center;
+    background-color: var(--bg-popup);
+    color: var(--text-white);
+    border: none;
+    padding: 0.5em 1em;
+    border-radius: 0.5em;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+}
+
+.button-restart:hover {
+    opacity: 0.7;
+}
+
+@media (max-width: 1300px) {
+    .text-input-container {
+        width: 100%;
+        border-top-left-radius: 1em;
+        border-top-right-radius: 1em;
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .text-input-container {
+        border-top-left-radius: 1em;
+        border-top-right-radius: 1em;
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+    .text-input {
+        font-size: 0.95rem;
+    }
+
+    .input-controls {
+        flex-direction: row;
+        align-items: center;
+        gap: 0.25em;
+    }
+
+    .send-button {
+        align-self: flex-end;
+    }
+}
